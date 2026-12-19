@@ -71,8 +71,6 @@ python mtrain_adam.py --data-root "$VDT_ROOT/Train"
 
 If you have a compatible ImageNet-1K encoder checkpoint, add `--pretrained /path/to/encoder.pth`. If the checkpoint contains no cross-modal interaction weights, the DIU modules start from their default initialization. The model keeps its 320 × 320 sinusoidal position encoding when the checkpoint uses a different resolution. All other backbone tensors must match.
 
-The default settings are 320 × 320 inputs, Adam, a learning rate of `1e-4`, a batch size of 32, and 125,000 optimization steps. The script saves checkpoints every 10,000 steps and writes the final model to `model/final.pth`.
-
 ### 3. Testing
 
 After training, use the full MFDR-Net checkpoint saved in `model/final.pth` to generate predictions for the test set.
@@ -86,18 +84,6 @@ python test_m.py \
 
 The script saves one grayscale PNG per sample in `output/` at the original ground-truth resolution.
 
-### 4. Evaluation
-
-Pair each predicted saliency map in `output/` with the identically named mask in `$VDT_ROOT/Test/GT/`. The downloaded saliency maps can be evaluated in the same way.
-
-Use [PySODMetrics](https://github.com/lartpang/PySODMetrics) and its [evaluation example](https://github.com/lartpang/PySODMetrics/blob/main/examples/test_metrics.py) to compute S-measure, MAE, and the adaptive, mean, and maximum values of E-measure and F-measure. Use the grayscale predictions directly without applying a fixed threshold.
-
-To measure forward speed and estimate model complexity with three 320 × 320 inputs, run
-
-```bash
-python FPS.py --device cuda
-python get_flops.py --device cuda
-```
 
 ## Citation
 
